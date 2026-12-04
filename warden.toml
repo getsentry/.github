@@ -37,6 +37,9 @@ incrementalApp = "sentry-warden"
 
 [defaults.agent]
 effort = "high"
+# Takes over a hunk when the primary model is over capacity, erroring, or
+# stalled. Budget caps still stop the run.
+fallbackModel = "openrouter/openai/gpt-5.6-luna"
 
 [defaults.auxiliary]
 model = "openrouter/openai/gpt-6-luna"
