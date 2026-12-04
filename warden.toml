@@ -42,6 +42,11 @@ effort = "high"
 model = "openrouter/openai/gpt-6-luna"
 effort = "high"
 
+# Max concurrent hunk analyses per run, shared by every skill. Overrides the
+# action's `parallel` input (5).
+[runner]
+concurrency = 10
+
 [[skills]]
 name = "security-review"
 # Re-review every hunk on every push.
