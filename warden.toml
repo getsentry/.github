@@ -64,6 +64,14 @@ actions = ["opened", "synchronize", "reopened", "stacked"]
 
 [[skills]]
 name = "code-review"
+# Skip generated output (getsentry/ops renders these from source files that the
+# same PR changes). Added to [defaults].ignorePaths, not a replacement.
+ignorePaths = [
+  "**/materialized_manifests/**",
+  "**/materialized_helm_values/**",
+  "**/_materialized_hera_workflows/**",
+  "**/_materialized_configs/**",
+]
 
 [[skills.triggers]]
 type = "pull_request"
