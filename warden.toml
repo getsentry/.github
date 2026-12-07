@@ -64,13 +64,14 @@ actions = ["opened", "synchronize", "reopened", "stacked"]
 
 [[skills]]
 name = "code-review"
-# Skip generated output (getsentry/ops renders these from source files that the
-# same PR changes). Added to [defaults].ignorePaths, not a replacement.
+# Skip generated output that getsentry/ops renders from source files in the
+# same PR. Added to [defaults].ignorePaths, not a replacement. These dirs only
+# exist in getsentry/ops, so the paths are anchored to its layout.
 ignorePaths = [
-  "**/materialized_manifests/**",
-  "**/materialized_helm_values/**",
-  "**/_materialized_hera_workflows/**",
-  "**/_materialized_configs/**",
+  "k8s/materialized_manifests/**",
+  "k8s/materialized_helm_values/**",
+  "k8s/services/workflow-engine/workflow_templates/_materialized_hera_workflows/**",
+  "shared_config/_materialized_configs/**",
 ]
 
 [[skills.triggers]]
