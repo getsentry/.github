@@ -73,6 +73,9 @@ ignorePaths = [
   "k8s/services/workflow-engine/workflow_templates/_materialized_hera_workflows/**",
   "shared_config/_materialized_configs/**",
 ]
+# Cap agent turns per hunk. Over a week of runs, 95% of candidate findings
+# and about 93% of verified findings came from loops of 30 turns or fewer.
+maxTurns = 30
 
 [[skills.triggers]]
 type = "pull_request"
