@@ -42,12 +42,11 @@ effort = "high"
 model = "openrouter/openai/gpt-6-luna"
 effort = "high"
 
-[[skills]]
-name = "security-review"
+[plugins.security-review]
 # Re-review every hunk on every push.
 incremental = false
 
-[[skills.triggers]]
+[[plugins.security-review.triggers]]
 type = "pull_request"
 actions = ["opened", "synchronize", "reopened", "stacked"]
 
@@ -62,8 +61,7 @@ type = "pull_request"
 actions = ["opened", "synchronize", "reopened", "stacked"]
 
 
-[[skills]]
-name = "code-review"
+[plugins.code-review]
 # Skip generated output that getsentry/ops renders from source files in the
 # same PR. Added to [defaults].ignorePaths, not a replacement. These dirs only
 # exist in getsentry/ops, so the paths are anchored to its layout.
@@ -74,6 +72,6 @@ ignorePaths = [
   "shared_config/_materialized_configs/**",
 ]
 
-[[skills.triggers]]
+[[plugins.code-review.triggers]]
 type = "pull_request"
 actions = ["opened", "synchronize", "reopened", "stacked"]
