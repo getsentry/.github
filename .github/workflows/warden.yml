@@ -115,7 +115,6 @@ jobs:
       WARDEN_SENTRY_DSN: ${{ secrets.WARDEN_SENTRY_DSN }}
       WARDEN_SERVICE_URL: ${{ vars.WARDEN_SERVICE_URL }}
       WARDEN_SERVICE_TOKEN: ${{ secrets.WARDEN_SERVICE_TOKEN }}
-      FINDINGS_DIR: ${{ runner.temp }}/warden-findings
     steps:
       # Report mode reads the repo's warden.toml but runs none of its code.
       - name: Checkout Code
@@ -134,7 +133,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: warden-findings
-          path: ${{ env.FINDINGS_DIR }}
+          path: ${{ runner.temp }}/warden-findings
 
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
@@ -148,6 +147,6 @@ jobs:
         uses: getsentry/warden@v0
         with:
           mode: report
-          findings-file: ${{ env.FINDINGS_DIR }}/warden-findings.json
+          findings-file: ${{ runner.temp }}/warden-findings/warden-findings.json
           github-token: ${{ steps.app-token.outputs.token }}
           base-config-path: .warden-org/warden.toml
