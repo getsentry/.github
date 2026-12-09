@@ -17,9 +17,12 @@ jobs:
     # changes, since Warden won't review any commit on them.
     # - materialized-ops-sync[bot]: mirrors manifests generated from
     #   getsentry/ops PRs, which Warden already reviews there.
+    # Also skip PRs in these repos.
+    # - getsentry/sentry-agent-tracing-examples: non-production demo apps.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      !contains(fromJSON('["materialized-ops-sync[bot]"]'), github.event.pull_request.user.login)
+      !contains(fromJSON('["materialized-ops-sync[bot]"]'), github.event.pull_request.user.login) &&
+      !contains(fromJSON('["getsentry/sentry-agent-tracing-examples"]'), github.repository)
     runs-on: ubuntu-latest
     permissions:
         contents: read
